@@ -40,6 +40,12 @@ Os resultados sao escritos em:
 
 ## Como correr
 
+### Requisitos
+
+```powershell
+pip install -r requirements.txt
+```
+
 ### Opcao recomendada: Anaconda/Jupyter
 
 Abre `trabalho_autoencoder.ipynb` no Jupyter/Anaconda e escolhe o teu kernel habitual. O notebook contem:
@@ -52,16 +58,30 @@ Abre `trabalho_autoencoder.ipynb` no Jupyter/Anaconda e escolhe o teu kernel hab
 
 Se o teu kernel Anaconda ja tiver `torch`, `torchvision`, `pandas`, `pillow` e `IPython`, basta correr as celulas por ordem.
 
+Para reproduzir todos os resultados, corre o notebook duas vezes, alterando a variavel `DATASET`:
+
+```python
+DATASET = "fashion_mnist"
+```
+
+e depois:
+
+```python
+DATASET = "stl10"
+```
+
+O script descarrega automaticamente os datasets com `download=True` e cria automaticamente as pastas `outputs/<dataset>/`.
+
 ### Opcao por terminal
 
 ```powershell
-python train_autoencoder.py --dataset fashion_mnist --epochs 5 --batch-size 128
+python train_autoencoder.py --dataset fashion_mnist --epochs 15 --batch-size 128
 ```
 
 Para correr com STL-10:
 
 ```powershell
-python train_autoencoder.py --dataset stl10 --epochs 5 --batch-size 64
+python train_autoencoder.py --dataset stl10 --epochs 15 --batch-size 64
 ```
 
 Para uma execucao rapida:
